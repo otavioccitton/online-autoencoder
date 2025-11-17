@@ -16,6 +16,51 @@ def I2_erf(C: np.ndarray) -> float:
     return 2*np.arcsin(C12/np.sqrt((1+C11)*(1+C22)))/np.pi
 
 #------------------------------------------------
+def J2_erf(C: np.ndarray) -> float:
+    '''
+    Calculates the J2 integral for the erf activation function
+    Parameters:
+        C (np.ndarray): 2 x 2 Correlation matrix
+    Returns:
+        float: J2 for the erf activation function
+    '''
+    # C11 = C[0,0] not used
+    C12 = C[0,1]
+    C22 = C[1,1]
+
+    return np.sqrt(2/(np.pi*(1+C22)))*C12
+
+#------------------------------------------------
+def I21_erf(C: np.ndarray) -> float:
+    '''
+    Calculates the I21 integral for the erf activation function
+    Parameters:
+        C (np.ndarray): 2 x 2 Correlation matrix
+    Returns:
+        float: I21 for the erf activation function
+    '''
+    C11 = C[0,0]
+    C12 = C[0,1]
+    # C22 = C[1,1] not used
+
+    return np.sqrt(2/np.pi)*C12/(1+C11)**1.5
+
+#------------------------------------------------
+def I22_erf(C: np.ndarray) -> float:
+    '''
+    Calculates the I22 integral for the erf activation function
+    Parameters:
+        C (np.ndarray): 2 x 2 Correlation matrix
+    Returns:
+        float: I22 for the erf activation function
+    '''
+    C11 = C[0,0]
+    C12 = C[0,1]
+    C22 = C[1,1]
+
+    return np.sqrt(2/np.pi)*(C22*(1+C11) - C12**2)/(1+C11)**1.5
+
+#------------------------------------------------
 def I3_erf(C: np.ndarray) -> float:
     '''
     Calculates the I3 integral for the erf activation function

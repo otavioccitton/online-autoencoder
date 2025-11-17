@@ -35,6 +35,86 @@ def I2_series(C, gA, gB, N=10) -> float:
     return np.sum(g1_coeffs*g2_coeffs*rho_powers)
 
 #------------------------------------------------
+def J2_series(C, g) -> float:
+    '''
+    Computes the J2 integral for a system with two different activation functions
+    Parameters:
+        C         (np.ndarray): 2 x 2 correlation matrix
+        g (ActivationFunction): activation function
+    Returns
+        float: J2 integral approximation
+    '''
+    # standard deviations
+    std1, std2 = np.sqrt(np.diagonal(C))
+
+    # defines the new function with properly scaled argument
+    g_scaled = g.scaled_argument(std2)
+
+    # correlation
+    rho = C[0,1]/(std1*std2)
+
+    # computes all the projection coefficients of gA and gB onto the Hermite polynomial basis up to order N
+    coeffs_list = g_scaled.coefficients(1)
+    
+    H1_coef = coeffs_list[1]
+
+    return rho*std1*H1_coef
+
+#------------------------------------------------
+def I21_series(C, g) -> float:
+    '''
+    Computes the I21 integral for a system with two different activation functions
+    Parameters:
+        C         (np.ndarray): 2 x 2 correlation matrix
+        g (ActivationFunction): activation function
+    Returns
+        float: I21 integral approximation
+    '''
+    # standard deviations
+    std1, std2 = np.sqrt(np.diagonal(C))
+
+    # defines the new function with properly scaled argument
+    g_scaled = g.scaled_argument(std1)
+
+    # correlation
+    rho = C[0,1]/(std1*std2)
+
+    # computes all the projection coefficients of gA and gB onto the Hermite polynomial basis up to order N
+    coeffs_list = g_scaled.coefficients(3)
+    
+    H1_coef = coeffs_list[1]
+    H3_coef = coeffs_list[3]
+
+    return rho*std2*(H1_coef + H3_coef)
+
+#------------------------------------------------
+def I22_series(C, g) -> float:
+    '''
+    Computes the I22 integral for a system with two different activation functions
+    Parameters:
+        C         (np.ndarray): 2 x 2 correlation matrix
+        g (ActivationFunction): activation function
+    Returns
+        float: I22 integral approximation
+    '''
+    # standard deviations
+    std1, std2 = np.sqrt(np.diagonal(C))
+
+    # defines the new function with properly scaled argument
+    g_scaled = g.scaled_argument(std1)
+
+    # correlation
+    rho = C[0,1]/(std1*std2)
+
+    # computes all the projection coefficients of gA and gB onto the Hermite polynomial basis up to order N
+    coeffs_list = g_scaled.coefficients(3)
+    
+    H1_coef = coeffs_list[1]
+    H3_coef = coeffs_list[3]
+
+    return (std2**2/std1)*(H1_coef + H3_coef*rho**2)
+
+#------------------------------------------------
 def I3_series(C, gA, gB, N=10) -> float:
     '''
     Computes the I3 integral for a system with two different activation functions
